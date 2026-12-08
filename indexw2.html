@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenSchool - Kebersihan Lingkungan Sekolah</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #15966b;
+    --dark: #086044;
+    --blue: #168bc4;
+    --light: #effaf7;
+    --text: #263b39;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVBAR */
+header {
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0001;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.logo span { color: var(--blue); }
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover { color: var(--green); }
+
+/* HERO */
+.hero {
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    background:
+    linear-gradient(90deg, #063f35ed, #087c6680),
+    url('https://expatschoolguide.com/fallbacks/school-02.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content { max-width: 700px; }
+
+.tag {
+    display: inline-block;
+    background: #ffffff25;
+    border: 1px solid #ffffff55;
+    padding: 7px 17px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span { color: #79e6b6; }
+
+.hero p {
+    max-width: 580px;
+    color: #e1f5ed;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: white;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* SECTION */
+section { padding: 75px 9%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title small {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: var(--dark);
+    margin-top: 7px;
+}
+
+.section-title p {
+    color: #71817e;
+    margin-top: 8px;
+}
+
+/* ABOUT */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.about-text h2 {
+    color: var(--dark);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #647572;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    background: #dff6ec;
+    border-left: 4px solid var(--green);
+    padding: 17px;
+    border-radius: 7px;
+    margin-top: 20px;
+    color: #245e4b;
+}
+
+/* MANFAAT */
+.importance { background: white; }
+
+.importance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.info-card {
+    padding: 27px;
+    background: #f0faf7;
+    border-radius: 15px;
+    border-bottom: 4px solid var(--green);
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #0002;
+}
+
+.info-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    color: var(--dark);
+    margin-bottom: 9px;
+}
+
+.info-card p {
+    color: #687a76;
+    font-size: 14px;
+}
+
+/* TIPS */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tip-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0001;
+    transition: .3s;
+}
+
+.tip-card:hover { transform: translateY(-6px); }
+
+.tip-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.tip-content { padding: 23px; }
+
+.number {
+    background: #d9f5e9;
+    color: var(--green);
+    font-weight: 800;
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+.tip-content h3 {
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.tip-content p {
+    font-size: 14px;
+    color: #71817e;
+}
+
+/* QUOTE */
+.quote {
+    background: linear-gradient(120deg, #087653, #168bc4);
+    color: white;
+    text-align: center;
+    padding: 65px 12%;
+}
+
+.quote h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.quote p { color: #e4fff4; }
+
+/* KESIMPULAN */
+.conclusion {
+    text-align: center;
+    background: white;
+}
+
+.conclusion-box {
+    max-width: 800px;
+    margin: auto;
+    background: #effaf7;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #cceee0;
+}
+
+.conclusion-box h2 {
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.conclusion-box p { color: #61736f; }
+
+/* ANGGOTA */
+.members { background: #e9f7f4; }
+
+.member-grid {
+    max-width: 800px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.member {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.member-number {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--green), var(--blue));
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.member p { font-weight: 600; }
+
+/* FOOTER */
+footer {
+    background: #073f36;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer strong { color: #7ce5b6; }
+
+footer p {
+    font-size: 13px;
+    color: #c2ded5;
+    margin-top: 7px;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a { font-size: 12px; }
+
+    .hero {
+        min-height: 450px;
+        padding: 55px 7%;
+    }
+
+    section { padding: 55px 7%; }
+
+    .about { grid-template-columns: 1fr; }
+
+    .importance-grid,
+    .tips-grid,
+    .member-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Green<span>School.</span></div>
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#manfaat">Pentingnya</a>
+        <a href="#tips">Cara Menjaga</a>
+        <a href="#anggota">Anggota</a>
+    </nav>
+</header>
+
+<!-- BERANDA -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">🌿 PEDULI LINGKUNGAN SEKOLAH</div>
+
+        <h1>Wujudkan Sekolah
+        <span>Bersih & Sehat</span></h1>
+
+        <p>
+            Kebersihan sekolah merupakan tanggung jawab
+            seluruh warga sekolah. Mari bersama-sama
+            menjaga lingkungan agar kegiatan belajar
+            menjadi lebih nyaman dan menyenangkan.
+        </p>
+
+        <a href="#tentang" class="hero-btn">
+            Pelajari Selengkapnya →
+        </a>
+    </div>
+</div>
+
+<!-- TENTANG -->
+<section id="tentang">
+    <div class="about">
+
+        <img
+        src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900"
+        alt="Ruang kelas sekolah yang bersih">
+
+        <div class="about-text">
+            <h2>Pentingnya Menjaga Kebersihan Sekolah</h2>
+
+            <p>
+                Kebersihan lingkungan sekolah adalah hal
+                yang sangat penting untuk diperhatikan.
+                Sekolah merupakan tempat bagi siswa untuk
+                belajar, berkembang, dan melakukan berbagai
+                aktivitas setiap hari.
+            </p>
+
+            <p>
+                Lingkungan sekolah yang bersih akan membuat
+                kegiatan belajar menjadi lebih nyaman,
+                sehat, dan menyenangkan. Sebaliknya,
+                lingkungan yang kotor dapat mengganggu
+                kenyamanan seluruh warga sekolah.
+            </p>
+
+            <div class="highlight">
+                🌱 Kebersihan sekolah bukan hanya tugas
+                petugas kebersihan, tetapi tanggung jawab
+                seluruh warga sekolah.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MANFAAT -->
+<section class="importance" id="manfaat">
+    <div class="section-title">
+        <small>MENGAPA ITU PENTING?</small>
+        <h2>Manfaat Sekolah Bersih</h2>
+        <p>Lingkungan bersih memberikan banyak manfaat.</p>
+    </div>
+
+    <div class="importance-grid">
+
+        <div class="info-card">
+            <div class="info-icon">📚</div>
+            <h3>Belajar Lebih Nyaman</h3>
+            <p>
+                Ruangan dan lingkungan yang bersih
+                membuat siswa lebih nyaman dan
+                berkonsentrasi saat belajar.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">🌳</div>
+            <h3>Lingkungan Lebih Sehat</h3>
+            <p>
+                Menjaga kebersihan membantu mengurangi
+                sampah dan menciptakan lingkungan
+                sekolah yang lebih sehat.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-icon">😊</div>
+            <h3>Suasana Menyenangkan</h3>
+            <p>
+                Sekolah yang bersih dan indah membuat
+                seluruh warga sekolah merasa nyaman
+                saat beraktivitas.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CARA MENJAGA KEBERSIHAN -->
+<section id="tips">
+    <div class="section-title">
+        <small>LANGKAH SEDERHANA</small>
+        <h2>Cara Menjaga Kebersihan Sekolah</h2>
+        <p>
+            Ada banyak cara sederhana yang bisa kita
+            lakukan untuk menjaga kebersihan sekolah.
+        </p>
+    </div>
+
+    <div class="tips-grid">
+
+        <!-- NOMOR 1: MEMBUANG SAMPAH -->
+        <div class="tip-card">
+            <img
+            src="https://www.fis.school/files/gallery/IMG_8459.JPG"
+            alt="Siswa membuang sampah ke tempat sampah"
+            loading="lazy">
+
+            <div class="tip-content">
+                <span class="number">01</span>
+                <h3>Membuang Sampah pada Tempatnya</h3>
+                <p>
+                    Biasakan membuang sampah pada tempat
+                    yang telah disediakan. Pisahkan
+                    sampah sesuai jenisnya agar lingkungan
+                    sekolah tetap bersih dan rapi.
+                </p>
+            </div>
+        </div>
+
+        <!-- NOMOR 2: PIKET KELAS -->
+        <div class="tip-card">
+            <img
+            src="https://static.wixstatic.com/media/780793_ae0bf15c293d46a2aea4dd805761fc5f~mv2.jpeg/v1/fill/w_740%2Ch_415%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/780793_ae0bf15c293d46a2aea4dd805761fc5f~mv2.jpeg"
+            alt="Siswa sedang menyapu ruang kelas"
+            loading="lazy">
+
+            <div class="tip-content">
+                <span class="number">02</span>
+                <h3>Melaksanakan Piket Kelas</h3>
+                <p>
+                    Melaksanakan piket kelas sesuai
+                    jadwal merupakan salah satu bentuk
+                    tanggung jawab siswa untuk menjaga
+                    kebersihan dan kerapian ruang kelas.
+                </p>
+            </div>
+        </div>
+
+        <!-- NOMOR 3: LINGKUNGAN SEKOLAH -->
+        <div class="tip-card">
+            <img
+            src="https://pub-point.hizh.cn/images/202208/13/62f73e75010e51744b761ec6.jpeg"
+            alt="Siswa menanam dan merawat tanaman di sekolah"
+            loading="lazy">
+
+            <div class="tip-content">
+                <span class="number">03</span>
+                <h3>Menjaga Kebersihan Lingkungan Sekolah</h3>
+                <p>
+                    Menjaga halaman, taman, dan fasilitas
+                    sekolah agar tetap bersih. Tidak
+                    merusak tanaman serta ikut menjaga
+                    fasilitas yang tersedia.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- AJAKAN -->
+<div class="quote">
+    <h2>🌎 Sekolah Bersih, Belajar Pun Nyaman!</h2>
+    <p>
+        Perubahan besar dimulai dari kebiasaan kecil.
+        Mari mulai menjaga kebersihan dari diri sendiri.
+    </p>
+</div>
+
+<!-- KESIMPULAN -->
+<section class="conclusion">
+    <div class="conclusion-box">
+        <h2>Kesimpulan</h2>
+
+        <p>
+            Menjaga kebersihan sekolah adalah tanggung
+            jawab bersama. Kita harus bekerja sama agar
+            bisa menciptakan lingkungan yang bersih,
+            indah, dan nyaman. Dengan membuang sampah
+            pada tempatnya, melaksanakan piket kelas,
+            serta menjaga lingkungan sekolah, kita dapat
+            menciptakan suasana belajar yang lebih baik.
+            Mari jadikan kebersihan sebagai kebiasaan
+            sehari-hari!
+        </p>
+    </div>
+</section>
+
+<!-- ANGGOTA -->
+<section class="members" id="anggota">
+    <div class="section-title">
+        <small>TIM PENYUSUN BLOG</small>
+        <h2>Anggota Kelompok</h2>
+        <p>
+            Blog ini dibuat sebagai bentuk kepedulian
+            terhadap kebersihan lingkungan sekolah.
+        </p>
+    </div>
+
+    <div class="member-grid">
+
+        <div class="member">
+            <div class="member-number">1</div>
+            <p>Ibrahim Saleh B.P</p>
+        </div>
+
+        <div class="member">
+            <div class="member-number">2</div>
+            <p>Kaylla Nazapah A</p>
+        </div>
+
+        <div class="member">
+            <div class="member-number">3</div>
+            <p>Keisha Oktaviani</p>
+        </div>
+
+        <div class="member">
+            <div class="member-number">4</div>
+            <p>Muhammad Reynaldi</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3><strong>GreenSchool.</strong></h3>
+    <p>Mulai dari hal kecil, untuk lingkungan yang lebih baik.</p>
+    <p>© 2026 GreenSchool | Blog Kebersihan Lingkungan Sekolah</p>
+</footer>
+
+</body>
+</html>
